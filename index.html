@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101d36">
+<meta name="description" content="A peaceful Om Namah Shivaya chanting counter.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon.svg">
+<title>Shiva Jap – Om Namah Shivaya</title>
+<style>
+:root{color-scheme:dark;--gold:#f5ce78;--gold2:#d99b3d;--ink:#09152b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 15%,#385681 0%,#172c50 38%,#080f20 100%);color:#fff;font-family:Georgia,serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);display:flex;justify-content:center}
+main{width:min(100%,520px);padding:16px 0 24px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;color:#e2d1aa;font:12px Arial,sans-serif;letter-spacing:2px}
+.hero{margin:14px auto 8px;width:100%;height:190px;border-radius:20px;background:#10213e url('./shiva-artwork.svg') center/cover no-repeat;box-shadow:0 12px 32px #0007;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0b1931)}
+h1{font-size:clamp(25px,7vw,36px);color:var(--gold);margin:12px 0 2px;font-weight:600}
+.subtitle{font:12px Arial,sans-serif;letter-spacing:4px;color:#d7e0ef}
+.tag{display:inline-block;margin:14px 0;padding:7px 14px;border:1px solid #bba477;border-radius:30px;color:#ead9b0;font:11px Arial,sans-serif;letter-spacing:1px}
+.panel{background:#ffffff0d;border:1px solid #ffffff28;border-radius:22px;padding:18px 16px;margin:8px 0 14px;box-shadow:0 8px 25px #0003}
+.label{font:11px Arial,sans-serif;letter-spacing:2px;color:#d5c9a5}
+.count{font-size:clamp(68px,18vw,92px);line-height:1.15;color:#f8e7bd;margin:5px 0}
+.small{font:14px Arial,sans-serif;color:#d4dced}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.stat{padding:10px 4px;border-top:1px solid #ffffff20}
+.stat strong{display:block;font-size:26px;color:#f6dfac;margin-top:5px}
+.progress{height:9px;background:#ffffff25;border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#c69b54,#f8e6b6);transition:width .15s}
+.tap{width:100%;border:0;border-radius:22px;padding:19px 12px;background:linear-gradient(145deg,#f9dc91,#c28a3e);color:#251b10;font:bold 23px Georgia,serif;box-shadow:0 7px 25px #0007,0 0 18px #e8b75b66;touch-action:manipulation}
+.tap:active{transform:scale(.98)}.tap span{display:block;font:13px Arial,sans-serif;margin-top:7px}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:13px 0}
+.actions button,.secondary{background:#ffffff16;color:#fff;border:1px solid #ffffff45;border-radius:15px;padding:12px 4px;font:14px Arial,sans-serif}
+.note{font:12px Arial,sans-serif;line-height:1.6;color:#b7c5d9;margin-top:14px}
+.history{display:none;text-align:left;margin-top:12px;font:13px Arial,sans-serif;color:#e8dfce}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span>ॐ • साधना</span><span id="date"></span></div>
+<div class="hero" role="img" aria-label="Shiva devotional artwork"></div>
+<h1>ॐ नमः शिवाय</h1><div class="subtitle">OM NAMAH SHIVAYA</div>
+<div class="tag">SHIVA JAP COUNTER</div>
+<section class="panel">
+<div class="label">YOUR CHANT COUNT</div><div class="count" id="count">0</div>
+<div class="small"><span id="remaining">108</span> chants to complete this mala</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="stats"><div class="stat"><span class="label">MALAS COMPLETED</span><strong id="malas">0</strong></div><div class="stat"><span class="label">CURRENT MALA</span><strong id="current">0 / 108</strong></div></div>
+</section>
+<button class="tap" id="tap">ॐ नमः शिवाय<span>Tap once after each chant</span></button>
+<div class="actions"><button id="undo">↶ Undo</button><button id="reset">Reset</button><button id="historyBtn">History</button></div>
+<div class="history" id="history"></div>
+<p class="note">Take a calm breath. Chant with devotion and tap once for every repetition.<br>Your count is saved on this device.</p>
+</main>
+<script>
+const KEY='shiva-jap-count-v1';let count=Number(localStorage.getItem(KEY)||0);
+const $=id=>document.getElementById(id);
+function render(){const remainder=count%108;$('count').textContent=count;$('remaining').textContent=remainder===0?108:108-remainder;$('bar').style.width=(remainder/108*100)+'%';$('malas').textContent=Math.floor(count/108);$('current').textContent=remainder+' / 108';localStorage.setItem(KEY,count)}
+$('tap').addEventListener('click',()=>{count++;render();if(count%108===0&&'vibrate'in navigator)navigator.vibrate(100)});
+$('undo').addEventListener('click',()=>{count=Math.max(0,count-1);render()});
+$('reset').addEventListener('click',()=>{if(confirm('Reset your chanting count to zero?')){count=0;render()}});
+$('historyBtn').addEventListener('click',()=>{const h=$('history');h.style.display=h.style.display==='block'?'none':'block';h.textContent='Current session: '+count+' chants • '+Math.floor(count/108)+' completed malas.'});
+$('date').textContent=new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'});
+render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
