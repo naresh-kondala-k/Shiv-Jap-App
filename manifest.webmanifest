@@ -1,0 +1,18 @@
+{
+  "name": "Shiva Jap – Om Namah Shivaya",
+  "short_name": "Shiva Jap",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101d36",
+  "theme_color": "#101d36",
+  "description": "A peaceful Om Namah Shivaya chanting counter.",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
